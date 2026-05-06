@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glamping em Portugal — Guia de Verão 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #2d4a2d;
+    --sage: #5c7a4e;
+    --moss: #8aa67a;
+    --cream: #f5f0e8;
+    --warm-white: #fdfaf5;
+    --terracotta: #c0673a;
+    --gold: #c9a84c;
+    --charcoal: #2a2a2a;
+    --text-light: #666;
+    --card-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 92vh;
+    background: linear-gradient(160deg, var(--forest) 0%, #1a3d1a 40%, #2d5c2d 70%, var(--sage) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #d4e8b0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 30px;
+    margin-bottom: 28px;
+    animation: fadeInDown 0.7s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    color: #fff;
+    line-height: 1.15;
+    font-weight: 900;
+    max-width: 760px;
+    animation: fadeInDown 0.8s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #c9e89e;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    margin-top: 20px;
+    max-width: 540px;
+    animation: fadeInDown 0.9s 0.2s ease both;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+    animation: fadeInDown 1s 0.3s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero-stat {
+    text-align: center;
+    color: rgba(255,255,255,0.9);
+  }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #c9e89e;
+    font-weight: 700;
+  }
+  .hero-stat span { font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: rgba(255,255,255,0.5);
+    font-size: 24px;
+  }
+
+  /* ===== NOTICE BAR ===== */
+  .notice {
+    background: var(--terracotta);
+    color: #fff;
+    text-align: center;
+    padding: 12px 24px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .notice strong { font-weight: 700; }
+
+  /* ===== SECTION ===== */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--forest);
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+
+  /* ===== TOP PICKS BANNER ===== */
+  .top-picks {
+    background: linear-gradient(135deg, var(--forest), var(--sage));
+    padding: 48px 0;
+    text-align: center;
+    margin-bottom: 0;
+  }
+  .top-picks h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .top-picks p { color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+
+  /* ===== CARDS GRID ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .card.featured {
+    border: 2px solid var(--gold);
+    grid-column: span 1;
+  }
+  .featured-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--gold);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 30px;
+    z-index: 10;
+  }
+
+  /* Gallery */
+  .card-gallery {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+  }
+  .gallery-slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease;
+  }
+  .gallery-slide {
+    min-width: 100%;
+    height: 100%;
+  }
+  .gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background 0.2s;
+  }
+  .gallery-btn:hover { background: rgba(0,0,0,0.7); }
+  .gallery-btn.prev { left: 10px; }
+  .gallery-btn.next { right: 10px; }
+  .gallery-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+  }
+  .gallery-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .gallery-dot.active { background: #fff; }
+
+  /* Card body */
+  .card-body {
+    padding: 22px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .card-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .star { color: var(--gold); }
+  .card-reviews { color: var(--text-light); font-size: 0.78rem; }
+  .card-distance {
+    margin-left: auto;
+    background: #f0f5ec;
+    color: var(--sage);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .card-location {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 0.87rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+
+  /* Tags */
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    background: #f0f5ec;
+    color: var(--sage);
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* Pros/Cons */
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 0.80rem;
+  }
+  .pros-title, .cons-title {
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pros-title { color: var(--sage); }
+  .cons-title { color: var(--terracotta); }
+  .pros-cons ul { padding: 0; list-style: none; }
+  .pros-cons li {
+    padding: 2px 0;
+    color: #555;
+    line-height: 1.4;
+    padding-left: 12px;
+    position: relative;
+  }
+  .pros li::before { content: '✓'; position: absolute; left: 0; color: var(--sage); font-weight: 700; }
+  .cons li::before { content: '×'; position: absolute; left: 0; color: var(--terracotta); font-weight: 700; }
+
+  /* Price */
+  .card-footer {
+    border-top: 1px solid #f0ece5;
+    padding-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .price-block {}
+  .price-label { font-size: 0.73rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; }
+  .price-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--forest);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .price-value span { font-size: 0.8rem; font-weight: 400; color: var(--text-light); font-family: 'DM Sans', sans-serif; }
+  .price-note { font-size: 0.7rem; color: var(--text-light); margin-top: 2px; }
+  .book-btn {
+    background: var(--forest);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .book-btn:hover { background: var(--sage); transform: scale(1.03); }
+  .book-btn.featured-btn { background: var(--terracotta); }
+  .book-btn.featured-btn:hover { background: #a0532d; }
+
+  /* ===== COMPARISON TABLE ===== */
+  .comparison-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+    background: #fff;
+    min-width: 600px;
+  }
+  th {
+    background: var(--forest);
+    color: #fff;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  th:first-child { border-radius: 16px 0 0 0; }
+  th:last-child { border-radius: 0 16px 0 0; }
+  td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #f5f0e8;
+    vertical-align: middle;
+    color: #444;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fbf8f3; }
+  .tr-highlight td { background: #fffbf0; }
+  .check { color: var(--sage); font-size: 1.1rem; font-weight: 700; }
+  .cross { color: #ccc; font-size: 1rem; }
+  .partial { color: var(--gold); font-size: 1rem; }
+
+  /* ===== ACTIVITIES SECTION ===== */
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .activity-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: transform 0.2s;
+  }
+  .activity-card:hover { transform: translateY(-3px); }
+  .activity-icon { font-size: 2rem; margin-bottom: 10px; }
+  .activity-card h4 { font-size: 0.92rem; color: var(--forest); font-weight: 700; margin-bottom: 4px; }
+  .activity-card p { font-size: 0.78rem; color: var(--text-light); line-height: 1.4; }
+
+  /* ===== TIPS ===== */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .tip {
+    background: #fff;
+    border-left: 4px solid var(--sage);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+  }
+  .tip h4 { font-size: 0.88rem; font-weight: 700; color: var(--forest); margin-bottom: 5px; }
+  .tip p { font-size: 0.8rem; color: #666; line-height: 1.5; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--forest);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 0.8rem;
+    line-height: 1.8;
+  }
+  .footer strong { color: rgba(255,255,255,0.9); }
+  .footer a { color: #c9e89e; text-decoration: none; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  /* ===== RECOMMENDATION INTRO ===== */
+  .reco-intro {
+    background: linear-gradient(135deg, #f5f0e8, #ede8de);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    border-left: 5px solid var(--gold);
+  }
+  .reco-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .reco-intro h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--forest); margin-bottom: 8px; }
+  .reco-intro p { font-size: 0.87rem; color: #555; line-height: 1.7; }
+
+  @media (max-width: 600px) {
+    .pros-cons { grid-template-columns: 1fr; }
+    .reco-intro { flex-direction: column; padding: 24px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Verão 2025 · Férias em Família</div>
+  <h1>Glamping em Portugal<br><em>Interior & Serra</em></h1>
+  <p class="hero-sub">5 locais especiais para 4 pessoas · até 3h de Lisboa · Agosto 2025</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>5</strong><span>Opções</span></div>
+    <div class="hero-stat"><strong>2</strong><span>Regiões</span></div>
+    <div class="hero-stat"><strong>3–5</strong><span>Dias ideais</span></div>
+    <div class="hero-stat"><strong>4.6–4.8★</strong><span>Avaliações</span></div>
+  </div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- NOTICE -->
+<div class="notice">
+  ⚠ <strong>Agosto é altíssima época</strong> — reservar com pelo menos 2–3 meses de antecedência. Os preços são estimativas; confirmar diretamente com o alojamento.
+</div>
+
+<!-- RECOMMENDATION -->
+<div class="section" style="padding-bottom:0">
+  <div class="reco-intro">
+    <div class="reco-icon">🏆</div>
+    <div>
+      <h3>As nossas recomendações principais para o vosso perfil</h3>
+      <p>Para 2 adultos + crianças de 5 e 8 anos que adoram trilhos, piscina e explorar a natureza: o <strong>Natura Glamping</strong> oferece as vistas mais épicas de Portugal com infinity pool e jacuzzi privado. A <strong>Quinta do Ragal</strong> é a experiência mais íntima e acolhedora, com animais e praia fluvial a 2 min. O <strong>Gavião Nature Village</strong> é o mais completo "resort-glamping" para famílias. As <strong>Azenhas da Seda</strong> são incomparáveis para aventura aquática — mas reservar <em>já</em>!</p>
+    </div>
+  </div>
+</div>
+
+<!-- CARDS -->
+<div class="section">
+  <div class="section-label">As opções</div>
+  <h2 class="section-title">5 Glamping para Agosto 2025</h2>
+
+  <div class="cards-grid">
+
+    <!-- 1. NATURA GLAMPING -->
+    <div class="card featured">
+      <div class="featured-badge">⭐ Top Escolha</div>
+      <div class="card-gallery" id="gallery-1">
+        <div class="gallery-slides" id="slides-1">
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNFdqPJrcp09ZlPsDte7w02Ha-ZDUvkNNOvTJYyVZyvJlmRdrpD6hpayMI9tg7J55wxiMJU1ktlzLaVOe5iKv0X7B8tEB2tL6kk-bxNlexVyPrCLmU-CqkTmDHeI2BUPNOxO_9APOxzMx1UqA=s4800-w800-h600" alt="Natura Glamping" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPuNGF2RNxZJCZUKGSsekJcXXXjMLnfjgDHhgmQ_ooEvCl8TmlzpkyMharuh-XJAUl0UIU0PGJMtnxyluQBrY3_c1-3OQfXrPIaXGUfilQCmuPH3koni78nwoym5BPThIUla5iuLNodfapCYA=s4800-w800-h600" alt="Natura Glamping" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMUzkDvfyM5Wg8GVe5nLi8EDTa_rmYTo4Ejy5vqhgEd-AVQXrUYk-EsmuMZIvMyn2d3jDvfHvZvwscENrCDos1lTpbkQVCUzOjodprogAJU-AD05wHaSz9XDvNVDj6wcMZZHmAo2ne1FxKHzg=s4800-w800-h600" alt="Natura Glamping" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqHIeT0NLZJ5znjQMb8Qi11VlqSRSB-USEQZOYu1BrW79id5QfyIaQK-wR951_adHVvPEE0QHqJX_mKlO2XrhMWqpx-s9lvsgOc=s4800-w800-h600" alt="Natura Glamping" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqHoZb_UA0k6s3V1nZuiuuEXTph676VrB6kHbH6XHv21GM_LYHwqUQSNTaUsqVA1HcT9Yct9Yct=s4800-w800-h600" alt="Natura Glamping" loading="lazy"></div>
+        </div>
+        <button class="gallery-btn prev" onclick="slide('slides-1','dots-1',-1)">‹</button>
+        <button class="gallery-btn next" onclick="slide('slides-1','dots-1',1)">›</button>
+        <div class="gallery-dots" id="dots-1">
+          <div class="gallery-dot active" onclick="goTo('slides-1','dots-1',0)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-1','dots-1',1)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-1','dots-1',2)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-1','dots-1',3)"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <div class="card-rating"><span class="star">★</span> 4.6 <span class="card-reviews">(846 reviews)</span></div>
+          <div class="card-distance">~2h40 Lisboa</div>
+        </div>
+        <div class="card-location">📍 Serra da Gardunha, Alcongosta · Fundão, Castelo Branco</div>
+        <div class="card-title">Natura Glamping</div>
+        <div class="card-desc">Domos geodésicos a 925m de altitude com vistas panorâmicas sobre a Serra da Estrela. Infinity pool, jacuzzi privado em cada domo, restaurante e pequeno-almoço incluído. O glamping visualmente mais espetacular de toda a lista.</div>
+        <div class="card-tags">
+          <span class="tag">🏔️ 925m altitude</span>
+          <span class="tag">♾️ Infinity pool</span>
+          <span class="tag">🛁 Jacuzzi privado</span>
+          <span class="tag">🍳 Restaurante</span>
+          <span class="tag">🚶 Trilhos</span>
+          <span class="tag">🌟 Vistas épicas</span>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <div class="pros-title">✅ Prós</div>
+            <ul>
+              <li>Vistas inesquecíveis dia e noite</li>
+              <li>Jacuzzi privado no terraço</li>
+              <li>Infinity pool com panorâmica</li>
+              <li>Mais fresco que Alentejo</li>
+              <li>846 reviews — o mais testado</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <div class="cons-title">⚠️ Contras</div>
+            <ul>
+              <li>Acesso final sinuoso</li>
+              <li>Restaurante caro (≈€25/pax)</li>
+              <li>Entra luz nas tendas de manhã</li>
+              <li>Muito procurado em agosto</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <div class="price-label">Agosto — domo família (4 pax)</div>
+            <div class="price-value">€180–280 <span>/ noite</span></div>
+            <div class="price-note">Pequeno-almoço incluído · Mín. 2 noites</div>
+          </div>
+          <a href="https://www.naturaglamping.com" target="_blank" class="book-btn featured-btn">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. QUINTA DO RAGAL -->
+    <div class="card featured">
+      <div class="featured-badge">❤️ Top Acolhimento</div>
+      <div class="card-gallery">
+        <div class="gallery-slides" id="slides-2">
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqGEsfMmKd2OmMq5uUpEbMFfzQQbkygd4RBU_Mka5x-wsQy4nAiGowdI11rhZeVJi8ACs42MNKSyEd0DeVHGR2-dIg_KPwPiXiQ=s4800-w800-h600" alt="Quinta do Ragal" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqHkCI-004pkOMLnYyc8XbZuvD_Kp1FLDfoHWKFxxPWz5rzj9_EHS1I7URUCaDTppP4lQHeXUogfLuJqM5hxPBW3r4dOjoLj4b8=s4800-w800-h600" alt="Quinta do Ragal" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqH1_k8toH5G4DBU0gnIPEkuaX0RUf3dBp9CwiM_H1dROB1ZEjjJC7V-NGiBq3xrsBlCZ--cTCE7Q48MDCwzuuAEq5CHGq5wEcc=s4800-w800-h600" alt="Quinta do Ragal" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqEuH97_c-S0fW4DsaHcVeuFiG2TXGN2Vdsdq-M-O5_LST3PGffe5WE_0Tszkd59hQTpiTkSEGtNJpus3VVy23M4MfRbdE8blAUFng=s4800-w800-h600" alt="Quinta do Ragal" loading="lazy"></div>
+        </div>
+        <button class="gallery-btn prev" onclick="slide('slides-2','dots-2',-1)">‹</button>
+        <button class="gallery-btn next" onclick="slide('slides-2','dots-2',1)">›</button>
+        <div class="gallery-dots" id="dots-2">
+          <div class="gallery-dot active" onclick="goTo('slides-2','dots-2',0)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-2','dots-2',1)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-2','dots-2',2)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-2','dots-2',3)"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <div class="card-rating"><span class="star">★</span> 4.8 <span class="card-reviews">(164 reviews)</span></div>
+          <div class="card-distance">~2h40 Lisboa</div>
+        </div>
+        <div class="card-location">📍 Lavacolhos, Fundão · Castelo Branco</div>
+        <div class="card-title">Quinta do Ragal</div>
+        <div class="card-desc">Yurts mongóis e cabana de madeira numa quinta com cavalos, burros, cabras e galinhas. Os donos Paulo e Joana são constantemente elogiados. Praia fluvial de Lavacolhos a menos de 2 km. Muito íntimo e pessoal.</div>
+        <div class="card-tags">
+          <span class="tag">🏕️ Yurts mongóis</span>
+          <span class="tag">🐴 Animais quinta</span>
+          <span class="tag">🏊 Piscina exterior</span>
+          <span class="tag">🏖️ Praia fluvial 2km</span>
+          <span class="tag">🌿 Bio breakfast</span>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <div class="pros-title">✅ Prós</div>
+            <ul>
+              <li>Avaliação 4.8/5 imbatível</li>
+              <li>Donos fantásticos e acolhedores</li>
+              <li>Yurt familiar com wc privado</li>
+              <li>Praia fluvial a 2 min de carro</li>
+              <li>Preço mais acessível</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <div class="cons-title">⚠️ Contras</div>
+            <ul>
+              <li>Pequeno — reservar cedo!</li>
+              <li>Sem restaurante no local</li>
+              <li>Mais rústico/artesanal</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <div class="price-label">Agosto — yurt família (4 pax)</div>
+            <div class="price-value">€140–200 <span>/ noite</span></div>
+            <div class="price-note">Pequeno-almoço incluído · Cozinha partilhada</div>
+          </div>
+          <a href="https://www.quintadoragal.com" target="_blank" class="book-btn featured-btn">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. GAVIAO -->
+    <div class="card">
+      <div class="card-gallery">
+        <div class="gallery-slides" id="slides-3">
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqEcIYB5VkDZuTRpdFG3KVwOixgUgFIIXervBvfyAmHLSYyzSuZNBFvTOtzR2RKojZimpCToZJpg7xV0VYySjRILyG2d0GYUnSs=s4800-w720-h600" alt="Gavião Nature Village" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMT97xfZ_YLRirMiH79rBwEvkqMJFVBEyoTGNLIric01zL8X_qWTehYckKb5yumeYm3fpuHIBp7jsE5dEG4oity_Z97WEo1RRCykt6YzLFCafzgOQq0KqWDsGW2j7mZ_GYScL7ePs2B88Bm4g=s4800-w800-h600" alt="Gavião Nature Village" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPCLjM7ffcMwr5bBgcad4vn476bbqNN7XjasnBnRIO2euyf8jdDGtk_mO4ln5qKuRGosjaAgKT-IDfSueZUOB8YgXP5u7VK5ZMiDCVMbUbprmBGa9wSzAQk7E1PHoO75M2fgcGMD6CpPR9Hvg=s4800-w800-h600" alt="Gavião Nature Village" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqGtotH5iIc0s-kYIkrCXLz7CMRfSWk_abXkUX7DJCPBZWVWZPl1mDtB1-ZxsP3_4AV6jqDR7GbD2Rz8Rj0mUQlYC8IYlvNgfTc=s4800-w720-h472" alt="Gavião Nature Village" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqFC24RDwcn7SN_rMQePHUXw2t2gwkP4YH8cxWSDUXvSmQ1MblMGq_iZgXyzrYAXIABofg3WG-JVC2mSEQKJ7aeCUrohFJ4mqMY=s4800-w580-h326" alt="Gavião Nature Village" loading="lazy"></div>
+        </div>
+        <button class="gallery-btn prev" onclick="slide('slides-3','dots-3',-1)">‹</button>
+        <button class="gallery-btn next" onclick="slide('slides-3','dots-3',1)">›</button>
+        <div class="gallery-dots" id="dots-3">
+          <div class="gallery-dot active" onclick="goTo('slides-3','dots-3',0)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-3','dots-3',1)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-3','dots-3',2)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-3','dots-3',3)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-3','dots-3',4)"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <div class="card-rating"><span class="star">★</span> 4.7 <span class="card-reviews">(491 reviews)</span></div>
+          <div class="card-distance">~2h Lisboa</div>
+        </div>
+        <div class="card-location">📍 Cadafaz, Gavião · Alto Alentejo</div>
+        <div class="card-title">Gavião Nature Village</div>
+        <div class="card-desc">O mais completo "resort-glamping" para famílias. Tendas domo e cork shelters com piscina, restaurante panorâmico com vista para o Castelo de Belver, cantinho dos animais, horta biológica e parque infantil. Praia fluvial do Alamal a poucos minutos.</div>
+        <div class="card-tags">
+          <span class="tag">🏕️ Tendas domo família</span>
+          <span class="tag">🏊 Piscina</span>
+          <span class="tag">🍽️ Restaurante</span>
+          <span class="tag">🐐 Animais</span>
+          <span class="tag">🌊 Praia fluvial</span>
+          <span class="tag">🧒 Parque infantil</span>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <div class="pros-title">✅ Prós</div>
+            <ul>
+              <li>Mais completo para crianças</li>
+              <li>Restaurante excelente</li>
+              <li>WC privado e AC em cada tenda</li>
+              <li>Boa relação qualidade/preço</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <div class="cons-title">⚠️ Contras</div>
+            <ul>
+              <li>Piscina pequena em agosto</li>
+              <li>Spa só +16 anos</li>
+              <li>Muito cheio no verão</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <div class="price-label">Agosto — tenda família (4 pax)</div>
+            <div class="price-value">€160–250 <span>/ noite</span></div>
+            <div class="price-note">A partir de €154 em época baixa · Pequeno-almoço incluído</div>
+          </div>
+          <a href="https://www.gaviaonaturevillage.com" target="_blank" class="book-btn">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. AZENHAS DA SEDA -->
+    <div class="card">
+      <div class="card-gallery">
+        <div class="gallery-slides" id="slides-4">
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqG2s8QPV8orBhHyQugqImbz8ZeHRNXPyzBfAGnB5XxlEQiFztrNo1oTCw0VgSfayrz0xnq__1c061QU898fNt30aUhKWtBBWzU=s4800-w800-h600" alt="Azenhas da Seda" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZOp1IKCHZOCpayxHqMMeHyIfqngJMS1-afAaMvvmhXxTwD8wTtx8TMIpT-g0n5FKerJKsVREKhmlwwtFBgdlhdxMUuEB5RDHiwN4vLDMuWewjvzUpctjNvU2bIhDcISW4YxsV26rtRlKXkcCA=s4800-w800-h600" alt="Azenhas da Seda" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqEFoVJEC02XRiSCA_ZuZqrw7y64UjnJ1kwY059N0u__u6YrOxR6OgKuQxitMH_FoebeGXJoOtp-HpRhCYBtNiTnSMrx43_xlEQ=s4800-w800-h600" alt="Azenhas da Seda" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/places/ANXAkqEBR8bvs1Tgtv2NPq8AVmP_b3jAuMRV-YdpKSRV2Pw9C83GWHiOPPz35OgxF6L601PfJyJhHSBRW0t-vT8SVLQa03u9VFcYnkk=s4800-w800-h600" alt="Azenhas da Seda" loading="lazy"></div>
+        </div>
+        <button class="gallery-btn prev" onclick="slide('slides-4','dots-4',-1)">‹</button>
+        <button class="gallery-btn next" onclick="slide('slides-4','dots-4',1)">›</button>
+        <div class="gallery-dots" id="dots-4">
+          <div class="gallery-dot active" onclick="goTo('slides-4','dots-4',0)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-4','dots-4',1)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-4','dots-4',2)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-4','dots-4',3)"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <div class="card-rating"><span class="star">★</span> 4.8 <span class="card-reviews">(176 reviews)</span></div>
+          <div class="card-distance">~1h30 Lisboa</div>
+        </div>
+        <div class="card-location">📍 Pavia, Mora · Alentejo Central</div>
+        <div class="card-title">Azenhas da Seda</div>
+        <div class="card-desc">Conceito único em Portugal: "aquaturismo" com tendas glamping à beira da Ribeira da Seda. Actividades incluídas — soft canyoning, river safari, kayak, hike & swim. Apenas 4 grupos por dia. Mínimo 3 noites em agosto.</div>
+        <div class="card-tags">
+          <span class="tag">🏊 Aquaturismo</span>
+          <span class="tag">🪂 Canyoning soft</span>
+          <span class="tag">🛶 Kayak</span>
+          <span class="tag">⛺ Tendas ribeirinha</span>
+          <span class="tag">👥 Só 4 grupos/dia</span>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <div class="pros-title">✅ Prós</div>
+            <ul>
+              <li>Avaliação 4.8 — melhor nota</li>
+              <li>Conceito completamente único</li>
+              <li>Actividades guiadas incluídas</li>
+              <li>Muito íntimo e exclusivo</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <div class="cons-title">⚠️ Contras</div>
+            <ul>
+              <li>Sem piscina (só rio, frio!)</li>
+              <li>Criança de 5a com limitações</li>
+              <li>Mín. 3 noites em agosto</li>
+              <li>Esgota meses antes</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <div class="price-label">Agosto — tenda família + atividades</div>
+            <div class="price-value">€100–160 <span>/ noite</span></div>
+            <div class="price-note">Mín. 3 noites · Atividades obrigatórias (custo extra)</div>
+          </div>
+          <a href="https://www.azenhasdaseda.com" target="_blank" class="book-btn">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. DIRECTION SOUTH -->
+    <div class="card">
+      <div class="card-gallery">
+        <div class="gallery-slides" id="slides-5">
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPqtu1cu0Y8ceIHrfaOC9QcXHf_CNVWfa9q-dt2d6epwz433cAE5bfEOWnrkng12Uxe_fBvdz-d1obJ105JoNQ0ePZOL6a1MDMgnFuHgSUpwJDWN__4AaVdHGh9dL9DX1fyoBQEX3I=s4800-w800-h600" alt="Direction South" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPgcPrm8PmMhF6IxAHgZG_LRATBRAl2FmKI8H8-Z_9o2-IkFQ-8Z47lbhjYwpiJBftRb1Zbq_zdS6cdbA9qMyDB5fSCokhIUKKduUusgVVpS0BKAyB4ryH53s82MBrXoTfFJeL8K7rNiAFK=s4800-w800-h600" alt="Direction South" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMk7TQ3pG74hiFROhre35901jZ3CLZm3_RQj4vRUT0XvnAoQVnSXrRtGnR8UBfRirm0h3xQ2vyaU3cl6-PdcGUionh4jLDsRXh1hiMbK4kfnWhVvtO0p4FyUk8QOGiPJfcmeXrichTDD3IjHw=s4800-w800-h600" alt="Direction South" loading="lazy"></div>
+          <div class="gallery-slide"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPkTtuFB4giocTwc-6CR-Q5pV8YYoSazg9mMxymjUjR0pOAQOadCcsJ5DWBo2155QD2qwDPin7IAn83nKVCDDsedUIDwNWfrDuJ2ugdoupK1aRUOkmuIr6x83IXYBMsNdBPXuy6owNsIAQHA9w=s4800-w800-h600" alt="Direction South" loading="lazy"></div>
+        </div>
+        <button class="gallery-btn prev" onclick="slide('slides-5','dots-5',-1)">‹</button>
+        <button class="gallery-btn next" onclick="slide('slides-5','dots-5',1)">›</button>
+        <div class="gallery-dots" id="dots-5">
+          <div class="gallery-dot active" onclick="goTo('slides-5','dots-5',0)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-5','dots-5',1)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-5','dots-5',2)"></div>
+          <div class="gallery-dot" onclick="goTo('slides-5','dots-5',3)"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <div class="card-rating"><span class="star">★</span> 4.0 <span class="card-reviews">(122 reviews)</span></div>
+          <div class="card-distance">~1h30 Lisboa</div>
+        </div>
+        <div class="card-location">📍 Montargil, Portalegre · Alentejo</div>
+        <div class="card-title">Direction South Glamping</div>
+        <div class="card-desc">Tipi mongol e casa na árvore numa herdade junto ao Lago Montargil. Praias fluviais privadas, animais de quinta, passeios de barco e pescaria. O mais rústico e aventureiro — reviews inconsistentes mas experiência autêntica.</div>
+        <div class="card-tags">
+          <span class="tag">🏕️ Tipi + casa árvore</span>
+          <span class="tag">🏖️ Lagos Montargil</span>
+          <span class="tag">🐐 Quinta animais</span>
+          <span class="tag">🎣 Pesca</span>
+          <span class="tag">💰 Mais acessível</span>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <div class="pros-title">✅ Prós</div>
+            <ul>
+              <li>Casa na árvore para miúdos</li>
+              <li>O mais barato da lista</li>
+              <li>Praias fluviais privadas</li>
+              <li>Muito perto de Lisboa</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <div class="cons-title">⚠️ Contras</div>
+            <ul>
+              <li>Reviews muito inconsistentes</li>
+              <li>WC partilhado</li>
+              <li>Sem piscina no local</li>
+              <li>Gestão menos profissional</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <div class="price-label">Agosto — tipi/casa árvore</div>
+            <div class="price-value">€50–90 <span>/ noite</span></div>
+            <div class="price-note">WC partilhado · Cesto pequeno-almoço opcional</div>
+          </div>
+          <a href="mailto:directionsouthglamping@gmail.com" class="book-btn">Contactar →</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end cards-grid -->
+</div><!-- end section -->
+
+<!-- COMPARISON TABLE -->
+<div style="background: var(--cream); padding: 80px 0;">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="section-label">Comparação rápida</div>
+    <h2 class="section-title">Todos os locais em simultâneo</h2>
+    <div class="comparison-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Local</th>
+            <th>⭐ Nota</th>
+            <th>🚗 Distância</th>
+            <th>💶 Preço agosto</th>
+            <th>🏊 Piscina</th>
+            <th>🍽️ Restaurante</th>
+            <th>🧒 Kids</th>
+            <th>🥾 Trilhos</th>
+            <th>🌡️ Calor agosto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tr-highlight">
+            <td><strong>Natura Glamping</strong><br><small style="color:#888">Serra da Gardunha</small></td>
+            <td><strong>4.6</strong> (846)</td>
+            <td>~2h40</td>
+            <td><strong>€180–280</strong>/noite</td>
+            <td><span class="check">✓</span> Infinity pool</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span> Serra Estrela</td>
+            <td>🌡️🌡️ Moderado (925m)</td>
+          </tr>
+          <tr class="tr-highlight">
+            <td><strong>Quinta do Ragal</strong><br><small style="color:#888">Lavacolhos</small></td>
+            <td><strong>4.8</strong> (164)</td>
+            <td>~2h40</td>
+            <td><strong>€140–200</strong>/noite</td>
+            <td><span class="check">✓</span> + praia 2km</td>
+            <td><span class="cross">✗</span> só p. almoço</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td>🌡️🌡️ Moderado</td>
+          </tr>
+          <tr>
+            <td><strong>Gavião Nature Village</strong><br><small style="color:#888">Gavião, Alentejo</small></td>
+            <td><strong>4.7</strong> (491)</td>
+            <td>~2h</td>
+            <td><strong>€160–250</strong>/noite</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span> parque infantil</td>
+            <td><span class="partial">◑</span> zona plana</td>
+            <td>🌡️🌡️🌡️ Quente</td>
+          </tr>
+          <tr>
+            <td><strong>Azenhas da Seda</strong><br><small style="color:#888">Pavia, Mora</small></td>
+            <td><strong>4.8</strong> (176)</td>
+            <td>~1h30</td>
+            <td><strong>€100–160</strong>/noite</td>
+            <td><span class="cross">✗</span> só rio</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="partial">◑</span> +8 anos ativ.</td>
+            <td><span class="check">✓</span></td>
+            <td>🌡️🌡️🌡️ Quente</td>
+          </tr>
+          <tr>
+            <td><strong>Direction South</strong><br><small style="color:#888">Montargil</small></td>
+            <td><strong>4.0</strong> (122)</td>
+            <td>~1h30</td>
+            <td><strong>€50–90</strong>/noite</td>
+            <td><span class="cross">✗</span> praia lago</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="partial">◑</span></td>
+            <td><span class="check">✓</span></td>
+            <td>🌡️🌡️🌡️ Muito quente</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+<div class="section">
+  <div class="section-label">O que fazer</div>
+  <h2 class="section-title">Actividades para a família</h2>
+  <div class="activities-grid">
+    <div class="activity-card">
+      <div class="activity-icon">🥾</div>
+      <h4>Trilhos Pedestres</h4>
+      <p>Serra da Gardunha, Serra da Estrela e vale da Cova da Beira — trilhos para todos os níveis</p>
+    </div>
+    <div class="activity-card">
+      <div class="activity-icon">🛶</div>
+      <h4>Kayak & Canyoning</h4>
+      <p>Azenhas da Seda: river safari, soft canyoning e hike & swim guiados (a partir de 8 anos)</p>
+    </div>
+    <div class="activity-card">
+      <div class="activity-icon">🏖️</div>
+      <h4>Praias Fluviais</h4>
+      <p>Praia de Lavacolhos, Alamal (Rio Tejo), Lago Montargil — águas doces frescas no verão</p>
+    </div>
+    <div class="activity-card">
+      <div class="activity-icon">🏰</div>
+      <h4>Aldeias & Castelos</h4>
+      <p>Castelo Novo (Aldeias Históricas), Castelo de Belver, Marvão, Castelo de Vide</p>
+    </div>
+    <div class="activity-card">
+      <div class="activity-icon">🐐</div>
+      <h4>Animais & Quinta</h4>
+      <p>Gavião, Quinta do Ragal e Azenhas: animais domésticos, horta biológica, lontrário de Mora</p>
+    </div>
+    <div class="activity-card">
+      <div class="activity-icon">🚵</div>
+      <h4>BTT & Cicloturismo</h4>
+      <p>Estradas romanas da Serra da Gardunha, ciclovias pelo Alentejo e pelas Beiras</p>
+    </div>
+    <div class="activity-card">
+      <div class="activity-icon">🎈</div>
+      <h4>Balão de Ar Quente</h4>
+      <p>Disponível em Gavião Nature Village — voar sobre o Alto Alentejo ao nascer do sol</p>
+    </div>
+    <div class="activity-card">
+      <div class="activity-icon">🌟</div>
+      <h4>Observação de Estrelas</h4>
+      <p>Interior de Portugal tem dos céus mais limpos da Europa — inesquecível para os miúdos</p>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div style="background: var(--cream); padding: 80px 0;">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="section-label">Dicas práticas</div>
+    <h2 class="section-title">Antes de reservar</h2>
+    <div class="tips-grid">
+      <div class="tip">
+        <h4>📅 Reservar já!</h4>
+        <p>Agosto é altíssima época. Os melhores glampings (especialmente Azenhas da Seda e Quinta do Ragal) esgotam com 2–4 meses de antecedência.</p>
+      </div>
+      <div class="tip">
+        <h4>💶 Preços são estimativas</h4>
+        <p>Os valores indicados são aproximados para agosto 2025. Confirmar sempre diretamente com o alojamento ou via Booking.com.</p>
+      </div>
+      <div class="tip">
+        <h4>🌡️ Calor em agosto</h4>
+        <p>Alentejo pode chegar a 40ºC em agosto. Serra da Gardunha (Fundão) a 925m é 5–8ºC mais fresco — grande vantagem para crianças.</p>
+      </div>
+      <div class="tip">
+        <h4>🚗 Acesso</h4>
+        <p>Todos os locais precisam de carro. Levar protetor solar, repelente de insetos, sandálias de água para actividades ribeirinhas.</p>
+      </div>
+      <div class="tip">
+        <h4>🧒 Crianças pequenas</h4>
+        <p>Para a criança de 5 anos: Gavião, Quinta do Ragal e Natura Glamping são as melhores escolhas. Azenhas da Seda tem restrições de idade nas actividades.</p>
+      </div>
+      <div class="tip">
+        <h4>📞 Contactos directos</h4>
+        <p>Natura: 933 529 451 · Ragal: 914 291 695 · Gavião: 241 247 360 · Azenhas: 933 613 172 · Direction: 968 766 521</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p><strong>Glamping em Portugal — Guia de Verão 2025</strong></p>
+  <p>Guia preparado com base em pesquisa de Maio 2025 · Preços são estimativas — confirmar sempre com os alojamentos</p>
+  <p style="margin-top:10px">
+    <a href="https://www.naturaglamping.com">naturaglamping.com</a> &nbsp;·&nbsp;
+    <a href="https://www.quintadoragal.com">quintadoragal.com</a> &nbsp;·&nbsp;
+    <a href="https://www.gaviaonaturevillage.com">gaviaonaturevillage.com</a> &nbsp;·&nbsp;
+    <a href="https://www.azenhasdaseda.com">azenhasdaseda.com</a>
+  </p>
+</div>
+
+<script>
+  const positions = {};
+
+  function slide(slidesId, dotsId, dir) {
+    const container = document.getElementById(slidesId);
+    const slides = container.children;
+    const n = slides.length;
+    if (!positions[slidesId]) positions[slidesId] = 0;
+    positions[slidesId] = (positions[slidesId] + dir + n) % n;
+    container.style.transform = `translateX(-${positions[slidesId] * 100}%)`;
+    updateDots(dotsId, positions[slidesId]);
+  }
+
+  function goTo(slidesId, dotsId, idx) {
+    const container = document.getElementById(slidesId);
+    positions[slidesId] = idx;
+    container.style.transform = `translateX(-${idx * 100}%)`;
+    updateDots(dotsId, idx);
+  }
+
+  function updateDots(dotsId, active) {
+    const dots = document.getElementById(dotsId);
+    if (!dots) return;
+    Array.from(dots.children).forEach((d, i) => {
+      d.classList.toggle('active', i === active);
+    });
+  }
+
+  // Auto-advance galleries
+  const galleries = ['slides-1','slides-2','slides-3','slides-4','slides-5'];
+  const dotIds =    ['dots-1',  'dots-2',  'dots-3',  'dots-4',  'dots-5'];
+  galleries.forEach((id, i) => {
+    setInterval(() => slide(id, dotIds[i], 1), 4000 + i * 700);
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .activity-card, .tip').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
