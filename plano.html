@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Férias Fundão · Agosto 2025 · Plano de Actividades</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+:root {
+  --ink:       #1a1f14;
+  --pine:      #2e4a28;
+  --fern:      #4a7040;
+  --leaf:      #6e9e5c;
+  --mist:      #c8dbbf;
+  --parchment: #f4ede0;
+  --cream:     #faf6ee;
+  --stone:     #8a7f72;
+  --rust:      #b85c2a;
+  --gold:      #c49a2e;
+  --water:     #3a7a8a;
+  --sky:       #daedf2;
+  --shadow:    rgba(30,45,20,.13);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 300;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── HERO ──────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(20,35,15,.72) 0%, rgba(30,50,22,.45) 55%, rgba(46,74,40,.85) 100%),
+    url('https://lh3.googleusercontent.com/place-photos/AJRVUZNFdqPJrcp09ZlPsDte7w02Ha-ZDUvkNNOvTJYyVZyvJlmRdrpD6hpayMI9tg7J55wxiMJU1ktlzLaVOe5iKv0X7B8tEB2tL6kk-bxNlexVyPrCLmU-CqkTmDHeI2BUPNOxO_9APOxzMx1UqA=s4800-w1200-h800') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--mist);
+  opacity: .85;
+  margin-bottom: 22px;
+  animation: up .7s ease both;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  animation: up .8s .1s ease both;
+}
+.hero h1 em {
+  font-style: italic;
+  color: #b8d9a0;
+}
+
+.hero-sub {
+  margin-top: 20px;
+  color: rgba(255,255,255,.72);
+  font-size: 1rem;
+  font-weight: 300;
+  max-width: 480px;
+  animation: up .9s .2s ease both;
+}
+
+.hero-pills {
+  display: flex;
+  gap: 10px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: up 1s .3s ease both;
+}
+.pill {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #e8f5e0;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .5px;
+  padding: 6px 16px;
+  border-radius: 30px;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,.4);
+  font-size: .72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: bounce 2s infinite;
+}
+.hero-scroll::after {
+  content: '';
+  width: 1px;
+  height: 30px;
+  background: rgba(255,255,255,.3);
+}
+
+/* ── STICKY NAV ─────────────────────────────────── */
+.day-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--pine);
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: 0 2px 20px var(--shadow);
+}
+.day-nav::-webkit-scrollbar { display: none; }
+.day-nav a {
+  color: rgba(255,255,255,.6);
+  text-decoration: none;
+  font-size: .73rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+}
+.day-nav a:hover,
+.day-nav a.active {
+  color: #b8d9a0;
+  border-bottom-color: #b8d9a0;
+}
+
+/* ── LEGEND ─────────────────────────────────────── */
+.legend {
+  background: var(--parchment);
+  border-bottom: 1px solid #e8dfd0;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .75rem;
+  color: var(--stone);
+  font-weight: 400;
+}
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-morning  { background: #f0a855; }
+.dot-afternoon{ background: var(--water); }
+.dot-dinner   { background: var(--rust); }
+.dot-tip      { background: var(--leaf); }
+
+/* ── DAY SECTIONS ───────────────────────────────── */
+.day-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 64px 24px 0;
+}
+
+.day-header {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d8cfc0;
+  flex-wrap: wrap;
+}
+.day-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--mist);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.day-info {}
+.day-label {
+  font-size: .7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--leaf);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.day-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--pine);
+  line-height: 1.2;
+}
+.day-subtitle {
+  font-size: .82rem;
+  color: var(--stone);
+  margin-top: 3px;
+}
+
+/* ── TIMELINE ───────────────────────────────────── */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+  margin-top: 32px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--mist), transparent);
+}
+
+.event {
+  position: relative;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.event.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.event-dot {
+  position: absolute;
+  left: -27px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--mist);
+  z-index: 1;
+}
+.event.morning   .event-dot { background: #f0a855; box-shadow: 0 0 0 2px #f0a855; }
+.event.afternoon .event-dot { background: var(--water); box-shadow: 0 0 0 2px var(--water); }
+.event.dinner    .event-dot { background: var(--rust); box-shadow: 0 0 0 2px var(--rust); }
+.event.tip       .event-dot { background: var(--leaf); box-shadow: 0 0 0 2px var(--leaf); }
+
+.event-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 3px 18px var(--shadow);
+  border-left: 3px solid transparent;
+}
+.event.morning   .event-card { border-left-color: #f0a855; }
+.event.afternoon .event-card { border-left-color: var(--water); }
+.event.dinner    .event-card { border-left-color: var(--rust); }
+.event.tip       .event-card { border-left-color: var(--leaf); background: #f3faf0; }
+
+.event-time {
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.event.morning   .event-time { color: #c07a20; }
+.event.afternoon .event-time { color: var(--water); }
+.event.dinner    .event-time { color: var(--rust); }
+.event.tip       .event-time { color: var(--leaf); }
+
+.event-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--pine);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.event-icon {
+  float: right;
+  font-size: 1.6rem;
+  margin-left: 12px;
+  margin-bottom: 4px;
+}
+.event-body {
+  font-size: .85rem;
+  color: #555;
+  line-height: 1.65;
+}
+.event-body strong { color: var(--pine); font-weight: 600; }
+
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.meta-tag {
+  font-size: .7rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tag-drive  { background: #e8f0e4; color: var(--pine); }
+.tag-kids   { background: #fef3e8; color: #9a5010; }
+.tag-warn   { background: #fff3e0; color: #8a5000; }
+.tag-money  { background: #e8f5e0; color: var(--pine); }
+.tag-link   { background: var(--sky); color: var(--water); cursor: pointer; }
+.tag-rest   { background: #fde8e8; color: var(--rust); }
+
+/* ── RESTAURANT CARDS ───────────────────────────── */
+.restaurant-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-top: 10px;
+  background: #fdf8f4;
+  border-radius: 10px;
+  padding: 14px;
+}
+.rest-icon { font-size: 2rem; flex-shrink: 0; }
+.rest-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--pine);
+  margin-bottom: 3px;
+}
+.rest-desc { font-size: .8rem; color: #666; line-height: 1.5; }
+.rest-stars { color: var(--gold); font-size: .8rem; margin-top: 4px; }
+
+/* ── TRAIL CARD ─────────────────────────────────── */
+.trail-card {
+  background: linear-gradient(135deg, #e8f5e0, #d4ecc8);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px,1fr));
+  gap: 12px;
+}
+.trail-stat { text-align: center; }
+.trail-stat .val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--pine);
+  display: block;
+  line-height: 1;
+}
+.trail-stat .lbl {
+  font-size: .68rem;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+
+/* ── DIVIDER ─────────────────────────────────────── */
+.day-divider {
+  max-width: 900px;
+  margin: 56px auto 0;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--mist);
+}
+.day-divider::before,
+.day-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--mist);
+}
+.day-divider span { font-size: .7rem; letter-spacing: 3px; text-transform: uppercase; white-space: nowrap; }
+
+/* ── MAP BUTTON ─────────────────────────────────── */
+.map-section {
+  max-width: 900px;
+  margin: 56px auto 0;
+  padding: 0 24px;
+}
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.map-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e0d8cc;
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: all .2s;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+.map-btn:hover { background: var(--pine); color: #fff; border-color: var(--pine); transform: translateY(-2px); }
+.map-btn:hover .map-btn-sub { color: rgba(255,255,255,.65); }
+.map-btn-icon { font-size: 1.5rem; flex-shrink: 0; }
+.map-btn-name { font-weight: 600; font-size: .87rem; line-height: 1.2; }
+.map-btn-sub { font-size: .72rem; color: var(--stone); margin-top: 2px; }
+
+/* ── TIPS BOX ────────────────────────────────────── */
+.tips-section {
+  max-width: 900px;
+  margin: 56px auto 0;
+  padding: 0 24px;
+}
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.tip-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 12px var(--shadow);
+  border-top: 3px solid var(--leaf);
+}
+.tip-box h4 { font-size: .88rem; font-weight: 600; color: var(--pine); margin-bottom: 6px; }
+.tip-box p { font-size: .78rem; color: #666; line-height: 1.6; }
+
+/* ── FOOTER ─────────────────────────────────────── */
+footer {
+  background: var(--pine);
+  color: rgba(255,255,255,.55);
+  text-align: center;
+  padding: 48px 24px;
+  margin-top: 80px;
+  font-size: .78rem;
+  line-height: 2;
+}
+footer strong { color: rgba(255,255,255,.9); }
+footer a { color: #b8d9a0; text-decoration: none; }
+
+/* ── SECTION TITLES ─────────────────────────────── */
+.section-eyebrow {
+  font-size: .68rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--leaf);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--pine);
+  margin-bottom: 24px;
+}
+
+/* ── ANIMATIONS ─────────────────────────────────── */
+@keyframes up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-7px); }
+}
+
+/* ── SUMMARY STRIP ──────────────────────────────── */
+.summary-strip {
+  background: var(--pine);
+  padding: 40px 24px;
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.sum-item { text-align: center; color: rgba(255,255,255,.85); }
+.sum-item strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #b8d9a0;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.sum-item span { font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; opacity: .65; }
+
+@media (max-width: 600px) {
+  .day-number { font-size: 3.5rem; }
+  .summary-strip { gap: 28px; }
+}
+
+/* ── MAP SECTION ────────────────────────────────── */
+.map-full-section {
+  max-width: 900px;
+  margin: 64px auto 0;
+  padding: 0 24px;
+}
+#itinerary-map {
+  height: 520px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px var(--shadow);
+  border: 3px solid #fff;
+  z-index: 0;
+}
+.map-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.map-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  border: 2px solid transparent;
+  font-size: .75rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: all .2s;
+  font-family: 'Outfit', sans-serif;
+}
+.map-filter-btn.active { color: #fff; border-color: transparent; }
+.map-filter-btn[data-cat="glamping"].active  { background: var(--pine); }
+.map-filter-btn[data-cat="trilho"].active    { background: #f0a855; color: #4a2a00; }
+.map-filter-btn[data-cat="praia"].active     { background: var(--water); }
+.map-filter-btn[data-cat="cultura"].active   { background: #8a5a9a; }
+.map-filter-btn[data-cat="restaurante"].active{ background: var(--rust); }
+.map-filter-btn[data-cat="aventura"].active  { background: var(--leaf); color: #1a3010; }
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: .72rem;
+  color: var(--stone);
+}
+.map-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.map-legend-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(0,0,0,.15);
+}
+
+/* Leaflet popup override */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18) !important;
+  font-family: 'Outfit', sans-serif !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 220px !important;
+}
+.popup-inner {
+  padding: 14px 16px;
+}
+.popup-cat {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.popup-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--pine);
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+.popup-desc {
+  font-size: .78rem;
+  color: #555;
+  line-height: 1.5;
+}
+.popup-footer {
+  background: #f6f2ec;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .7rem;
+  color: var(--stone);
+  border-top: 1px solid #ede8de;
+}
+.popup-day {
+  font-weight: 600;
+  color: var(--leaf);
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Natura Glamping · Serra da Gardunha · Fundão</div>
+  <h1>Férias de<br><em>Agosto 2025</em></h1>
+  <p class="hero-sub">Plano de 4 noites para 4 pessoas — 2 adultos e 2 crianças (8 e 5 anos)</p>
+  <div class="hero-pills">
+    <span class="pill">🗓️ 1ª semana de Agosto</span>
+    <span class="pill">🏔️ 925m altitude</span>
+    <span class="pill">🌿 Ritmo moderado</span>
+    <span class="pill">🥾 Trilhos com recompensa</span>
+    <span class="pill">🍽️ Boa relação Q/P</span>
+  </div>
+  <div class="hero-scroll">scroll</div>
+</section>
+
+<!-- SUMMARY STRIP -->
+<div class="summary-strip">
+  <div class="sum-item"><strong>5</strong><span>Dias</span></div>
+  <div class="sum-item"><strong>4</strong><span>Trilhos</span></div>
+  <div class="sum-item"><strong>3</strong><span>Praias fluviais</span></div>
+  <div class="sum-item"><strong>4</strong><span>Restaurantes</span></div>
+  <div class="sum-item"><strong>2</strong><span>Aldeias históricas</span></div>
+  <div class="sum-item"><strong>&lt;60'</strong><span>Todas as deslocações</span></div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-morning"></div> Manhã activa</div>
+  <div class="legend-item"><div class="legend-dot dot-afternoon"></div> Tarde na água / descanso</div>
+  <div class="legend-item"><div class="legend-dot dot-dinner"></div> Jantar sugerido</div>
+  <div class="legend-item"><div class="legend-dot dot-tip"></div> Dica prática</div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="day-nav" id="dayNav">
+  <a href="#day1">Dia 1</a>
+  <a href="#day2">Dia 2</a>
+  <a href="#day3">Dia 3</a>
+  <a href="#day4">Dia 4</a>
+  <a href="#day5">Dia 5</a>
+  <a href="#mapa">🗺️ Mapa</a>
+  <a href="#restaurantes">Restaurantes</a>
+  <a href="#dicas">Dicas</a>
+</nav>
+
+<!-- ════════ DIA 1 ════════ -->
+<section class="day-section" id="day1">
+  <div class="day-header">
+    <div class="day-number">01</div>
+    <div class="day-info">
+      <div class="day-label">Sábado · 2 Agosto</div>
+      <div class="day-title">Chegada & Primeiro Mergulho</div>
+      <div class="day-subtitle">Descomprimir, explorar o glamping, primeira noite especial</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event morning">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🚗</div>
+        <div class="event-time">Manhã · ~09h00</div>
+        <div class="event-title">Partida de Amora</div>
+        <div class="event-body">
+          Saída cedo para evitar tráfego de agosto. <strong>~2h40 de viagem</strong> via A23 (Torres Novas → Fundão). Paragem a meio em Abrantes ou Torres Novas para petisco e esticar as pernas dos miúdos.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 2h40 sem paragens</span>
+          <span class="meta-tag tag-kids">🧒 Levar snacks + tablet</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event morning">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🏕️</div>
+        <div class="event-time">Meio-dia · ~12h00</div>
+        <div class="event-title">Check-in no Natura Glamping</div>
+        <div class="event-body">
+          Check-in a partir das 15h, mas podem deixar as malas e almoçar no restaurante do próprio glamping enquanto o domo é preparado. <strong>Almoço no restaurante Natura</strong> — boa oportunidade para provar a cozinha regional antes de sair para a cidade nos dias seguintes.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-warn">⏰ Check-in às 15h</span>
+          <span class="meta-tag tag-money">🍽️ ~€25/adulto no restaurante</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event afternoon">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">♾️</div>
+        <div class="event-time">Tarde · 15h–19h</div>
+        <div class="event-title">Infinity Pool + Jacuzzi no Terraço</div>
+        <div class="event-body">
+          Depois de arrumar o domo, estrear a <strong>infinity pool com vista para a Serra da Estrela</strong>. A piscina tem vistas absolutamente únicas — os miúdos vão enlouquecer. Logo que os adultos queiram descansar, o jacuzzi privado no terraço do domo é perfeito ao final da tarde.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-kids">🧒 Piscina vigiada · verificar horários</span>
+          <span class="meta-tag tag-warn">☀️ Protetor solar obrigatório</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event dinner">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🌙</div>
+        <div class="event-time">Noite · 20h00</div>
+        <div class="event-title">Jantar no Natura + Observação de Estrelas</div>
+        <div class="event-body">
+          Na primeira noite, ficar no glamping. O restaurante tem pratos regionais e a <strong>vista nocturna para o vale e para o céu estrelado a 925m</strong> é uma das melhores de Portugal — levar as crianças para fora depois do jantar, o céu limpo da Gardunha é inesquecível.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-rest">🍽️ Natura Glamping Restaurant</span>
+          <span class="meta-tag tag-warn">⭐ Reservar mesa ao jantar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event tip">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-time">Dica</div>
+        <div class="event-title">💡 As tendas deixam entrar luz de manhã</div>
+        <div class="event-body">
+          Vários hóspedes avisam: em agosto, o sol entra cedo. Levar <strong>máscaras de dormir</strong> para não acordar às 6h. Os miúdos provavelmente vão adorar acordar com o sol!
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="day-divider"><span>✦</span></div>
+
+<!-- ════════ DIA 2 ════════ -->
+<section class="day-section" id="day2">
+  <div class="day-header">
+    <div class="day-number">02</div>
+    <div class="day-info">
+      <div class="day-label">Domingo · 3 Agosto</div>
+      <div class="day-title">Cascatas da Garganta do Ocreza</div>
+      <div class="day-subtitle">O melhor trilho da Gardunha · Piscinas naturais no fim</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event tip">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-time">Antes de sair</div>
+        <div class="event-title">🎒 O que levar</div>
+        <div class="event-body">
+          Sandálias de água, fato de banho debaixo da roupa, snacks, 2L água por pessoa, protetor solar, repelente. O troço perto das cascatas tem pedras escorregadias — sapatos fechados para as crianças na descida.
+        </div>
+      </div>
+    </div>
+
+    <div class="event morning">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🥾</div>
+        <div class="event-time">Manhã · 09h00–12h30</div>
+        <div class="event-title">Trilho das Cascatas da Garganta do Ocreza</div>
+        <div class="event-body">
+          O trilho mais espectacular da Serra da Gardunha. <strong>Início em Louriçal do Campo</strong> (8 min do glamping). O troço até às cascatas é o mais acessível — levadas de pedra conduzem a piscinas naturais de águas cristalinas escondidas entre blocos graníticos gigantes.<br><br>
+          <strong>Estratégia com crianças:</strong> fazer apenas o troço até às cascatas e voltar (não o loop completo de 17km). Cerca de 5–7km, nível fácil a médio, com a recompensa das piscinas naturais no fim.
+        </div>
+        <div class="trail-card">
+          <div class="trail-stat"><span class="val">~6km</span><span class="lbl">Distância sugerida</span></div>
+          <div class="trail-stat"><span class="val">~2.5h</span><span class="lbl">Duração</span></div>
+          <div class="trail-stat"><span class="val">Média</span><span class="lbl">Dificuldade</span></div>
+          <div class="trail-stat"><span class="val">🏊</span><span class="lbl">Piscinas naturais</span></div>
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 8 min do glamping</span>
+          <span class="meta-tag tag-kids">🧒 A partir de 5 anos (troço fácil)</span>
+          <span class="meta-tag tag-warn">⚠️ Pedras escorregadias junto às cascatas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event afternoon">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🏖️</div>
+        <div class="event-time">Tarde · 14h00–17h30</div>
+        <div class="event-title">Praia Fluvial de Lavacolhos</div>
+        <div class="event-body">
+          A praia mais próxima do glamping — <strong>a 13km do Fundão, ~15 min</strong>. Águas da Ribeira da Gardunha, limpas e frescas (atenção: podem ser muito frias!). Relvado com sombras, bar com esplanada, balneários, zona infantil e grelhadores. Uma tarde perfeita para recuperar do trilho.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 ~15 min do glamping</span>
+          <span class="meta-tag tag-kids">🧒 Zona infantil · Água segura</span>
+          <span class="meta-tag tag-warn">🌡️ Água pode ser muito fria</span>
+          <span class="meta-tag tag-money">💶 Entrada gratuita</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event dinner">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🍽️</div>
+        <div class="event-time">Jantar · 19h30</div>
+        <div class="event-title">Restaurante 1.º de Janeiro — Fundão</div>
+        <div class="event-body">
+          No centro do Fundão. <strong>Nota 8.8/10 no TheFork</strong> — excelente relação qualidade/preço, cozinha portuguesa tradicional, atendimento caloroso. A escolha mais segura para jantar com crianças no Fundão.
+        </div>
+        <div class="restaurant-card">
+          <div class="rest-icon">🏡</div>
+          <div>
+            <div class="rest-name">Restaurante 1.º de Janeiro</div>
+            <div class="rest-stars">★★★★½ · 8.8/10 TheFork</div>
+            <div class="rest-desc">Rua da Cale 76, Fundão · <strong>Tel: 275 xxx xxx</strong> · Cozinha portuguesa, ambiente familiar, bons petiscos, bacalhau e grelhados. Reservar com antecedência em agosto.</div>
+          </div>
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 ~10 min do glamping</span>
+          <span class="meta-tag tag-warn">📞 Reservar com antecedência</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="day-divider"><span>✦</span></div>
+
+<!-- ════════ DIA 3 ════════ -->
+<section class="day-section" id="day3">
+  <div class="day-header">
+    <div class="day-number">03</div>
+    <div class="day-info">
+      <div class="day-label">Segunda · 4 Agosto</div>
+      <div class="day-title">Castelo Novo & Rio Zêzere</div>
+      <div class="day-subtitle">Aldeia histórica de granito · A praia fluvial mais bonita da região</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event morning">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🏰</div>
+        <div class="event-time">Manhã · 09h30–12h30</div>
+        <div class="event-title">Aldeia Histórica de Castelo Novo</div>
+        <div class="event-body">
+          A <strong>aldeia mais próxima do glamping</strong> e uma das mais bonitas de Portugal. Ruas de granito, castelo medieval em ruínas com vista para o vale, fontes e silêncio total em agosto de manhã cedo.<br><br>
+          <strong>Para os miúdos:</strong> visitar o <strong>Atelier Histórias Criativas</strong> na Casa da Lagariça — um projecto especial onde as lendas das aldeias históricas foram reinventadas por crianças e transformadas em bonecas e livros. A criança de 8 anos vai adorar; a de 5 vai ficar fascinada com as bonecas. Subir ao castelo e ao baloiço de Castelo Velho com vistas para a barragem.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 ~10 min do glamping</span>
+          <span class="meta-tag tag-kids">🧒 Atelier de lendas para crianças</span>
+          <span class="meta-tag tag-money">💶 Entrada gratuita na aldeia</span>
+          <span class="meta-tag tag-warn">🌡️ Ir cedo — muito quente ao meio-dia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event morning">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🫒</div>
+        <div class="event-time">Meio-dia · 12h30</div>
+        <div class="event-title">Almoço em Castelo Novo ou Alpedrinha</div>
+        <div class="event-body">
+          Em Castelo Novo há uma <strong>área fluvial com piscina natural e zona de piquenique</strong> mesmo à entrada da aldeia — ideal para um almoço de pão, queijo e enchidos comprados no minimercado local antes de seguir para Janeiro de Cima. Em alternativa, a aldeia de <strong>Alpedrinha</strong> (5 min) tem um par de restaurantes simpáticos.
+        </div>
+      </div>
+    </div>
+
+    <div class="event afternoon">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🛶</div>
+        <div class="event-time">Tarde · 14h00–18h00</div>
+        <div class="event-title">Parque Fluvial de Janeiro de Cima — Rio Zêzere</div>
+        <div class="event-body">
+          <strong>Uma das praias fluviais mais bonitas da região.</strong> O rio Zêzere aqui tem uma tradição única: a barca pública que ligava as duas margens, recentemente reconstruída. O espaço tem bar com esplanada, parque infantil, campo de jogos e campismo gratuito. As margens são perfeitas para brincar.<br><br>
+          Podem também fazer o pequeno percurso pedestre entre Janeiro de Cima e Janeiro de Baixo (GR33, fácil, ~2km) com vista para os meandros do Zêzere.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 ~30 min do glamping</span>
+          <span class="meta-tag tag-kids">🧒 Parque infantil · Bar · Barca histórica</span>
+          <span class="meta-tag tag-money">💶 Gratuito · Época balnear jun–set</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event dinner">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🌿</div>
+        <div class="event-time">Jantar · 20h00</div>
+        <div class="event-title">As Tílias — Fundão</div>
+        <div class="event-body">
+          Pequeno e acolhedor, muito elogiado nos reviews mais recentes de 2025. <strong>"A comida é muito boa e a sobremesa, sugerida pela equipa, vale mesmo a pena."</strong> Ambiente familiar, ideal para terminar um dia cheio.
+        </div>
+        <div class="restaurant-card">
+          <div class="rest-icon">🌲</div>
+          <div>
+            <div class="rest-name">As Tílias Restaurante</div>
+            <div class="rest-stars">★★★★★ · Muito bem avaliado 2025</div>
+            <div class="rest-desc">Fundão · Ambiente íntimo, cozinha regional, serviço simpático. Pedir a sugestão da equipa para a sobremesa.</div>
+          </div>
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 ~10 min do glamping</span>
+          <span class="meta-tag tag-warn">📞 Reservar — pequeno espaço</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="day-divider"><span>✦</span></div>
+
+<!-- ════════ DIA 4 ════════ -->
+<section class="day-section" id="day4">
+  <div class="day-header">
+    <div class="day-number">04</div>
+    <div class="day-info">
+      <div class="day-label">Terça · 5 Agosto</div>
+      <div class="day-title">Arvorismo, BTT & Tarde na Piscina</div>
+      <div class="day-subtitle">Aventura no Parque do Convento · Tarde de descanso total no glamping</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event tip">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-time">Importante</div>
+        <div class="event-title">📞 Reservar o Parque do Convento com antecedência!</div>
+        <div class="event-body">
+          O arvorismo e outras actividades <strong>exigem marcação prévia</strong> pelo <strong>966 772 416</strong>. Sem reserva, os monitores não fazem actividades no dia. Ligar pelo menos 2 dias antes. Horário de verão: 10h–18h.
+        </div>
+      </div>
+    </div>
+
+    <div class="event morning">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🌳</div>
+        <div class="event-time">Manhã · 09h30–12h30</div>
+        <div class="event-title">Parque do Convento — Arvorismo Júnior + BTT</div>
+        <div class="event-body">
+          Espaço de aventura junto ao Fundão, na entrada norte do <strong>Centro BTT Serra da Gardunha</strong>. Tem duas vertentes perfeitas para o vosso grupo:<br><br>
+          🌳 <strong>Arvorismo Júnior</strong> — travessia entre plataformas na copa das árvores, com diferentes obstáculos. Para crianças até 16 anos acompanhadas por adulto. <strong>A criança de 5 anos pode participar com adulto presente.</strong><br><br>
+          🚵 <strong>BTT com pista infantil</strong> — pista de aprendizagem para crianças separada da de adultos. Aluguer de bicicletas disponível. Também há tiro com arco e escalada.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 ~8 min do glamping</span>
+          <span class="meta-tag tag-kids">🧒 Arvorismo a partir de 5 anos c/ adulto</span>
+          <span class="meta-tag tag-warn">📞 Reservar: 966 772 416</span>
+          <span class="meta-tag tag-money">💶 Gratuito (actividades com custo mínimo)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event afternoon">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">💆</div>
+        <div class="event-time">Tarde · 14h00–19h00</div>
+        <div class="event-title">Tarde livre no Glamping — Piscina & Jacuzzi</div>
+        <div class="event-body">
+          Depois de uma manhã activa, tarde completamente livre no Natura. <strong>Piscina infinity pool</strong> para os miúdos. <strong>Jacuzzi privado no terraço do domo</strong> para os adultos enquanto as crianças brincam. É o dia mais "resort" da semana — aproveitar sem culpa.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-kids">🧒 Piscina · Parque · Animais do glamping</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event dinner">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🍷</div>
+        <div class="event-time">Jantar · 20h00</div>
+        <div class="event-title">Restaurante Hermínia — Fundão</div>
+        <div class="event-body">
+          Restaurante de referência no Fundão, com pratos beirões de autor. <strong>Especialidade: Arroz de Carqueja com Enchidos</strong> e Lombinho com Molho de Cereja — sabores únicos da Beira Baixa. Ambiente elegante mas acolhedor, no centro do Fundão.
+          <br><br><em>Nota: um review menciona reacção menos positiva a crianças num caso isolado — confirmar quando reservar que a mesa é para família.</em>
+        </div>
+        <div class="restaurant-card">
+          <div class="rest-icon">🍋</div>
+          <div>
+            <div class="rest-name">Restaurante Hermínia</div>
+            <div class="rest-stars">★★★★ · 8.6/10 TheFork</div>
+            <div class="rest-desc">Av. da Liberdade 123, Fundão · Tel: 275 752 537 · Cozinha beirã de autor. Arroz de carqueja, lombinho com molho de cereja, pudim de cerejas.</div>
+          </div>
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 ~10 min do glamping</span>
+          <span class="meta-tag tag-warn">📞 Reservar e confirmar mesa família</span>
+          <span class="meta-tag tag-money">💶 ~€20–30/adulto</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="day-divider"><span>✦</span></div>
+
+<!-- ════════ DIA 5 ════════ -->
+<section class="day-section" id="day5">
+  <div class="day-header">
+    <div class="day-number">05</div>
+    <div class="day-info">
+      <div class="day-label">Quarta · 6 Agosto</div>
+      <div class="day-title">Miradouro & Regresso</div>
+      <div class="day-subtitle">Manhã suave com vista épica · Paragem em Janeiro de Cima na viagem</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event morning">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🌅</div>
+        <div class="event-time">Manhã · 08h30–10h30</div>
+        <div class="event-title">Trilho da Rota das Cerejas — Miradouro do Cavalinho</div>
+        <div class="event-body">
+          O trilho mais fácil e mais fotogénico da zona, com <strong>nota 5.0/5 no AllTrails</strong>. Passa por soutos de castanheiros e campos agrícolas, terminando no Miradouro do Cavalinho com vistas panorâmicas sobre o vale. Curto (4–5km) e ideal para a manhã de partida.
+        </div>
+        <div class="trail-card">
+          <div class="trail-stat"><span class="val">~4km</span><span class="lbl">Distância</span></div>
+          <div class="trail-stat"><span class="val">~1.5h</span><span class="lbl">Duração</span></div>
+          <div class="trail-stat"><span class="val">Fácil</span><span class="lbl">Dificuldade</span></div>
+          <div class="trail-stat"><span class="val">5.0★</span><span class="lbl">AllTrails</span></div>
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-kids">🧒 Ideal para 5 anos · Plano e acessível</span>
+          <span class="meta-tag tag-warn">⏰ Regressar ao glamping para check-out às 11h30</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event morning">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🧳</div>
+        <div class="event-time">11h00–12h00</div>
+        <div class="event-title">Check-out do Natura Glamping</div>
+        <div class="event-body">
+          Check-out até às <strong>11h30</strong>. Aproveitar o último pequeno-almoço incluído — produtos regionais, pão fresco, cerejas do Fundão e enchidos da Beira Baixa. Um bom ritual para fechar as férias.
+        </div>
+      </div>
+    </div>
+
+    <div class="event afternoon">
+      <div class="event-dot"></div>
+      <div class="event-card">
+        <div class="event-icon">🏊</div>
+        <div class="event-time">Tarde · Paragem na viagem</div>
+        <div class="event-title">Paragem em Janeiro de Cima (opcional)</div>
+        <div class="event-body">
+          Se a viagem de regresso for feita pela N230, Janeiro de Cima fica exactamente no caminho. Uma última hora na praia fluvial do Zêzere antes de apanhar a A23 para Lisboa — a melhor forma de fechar as férias.
+        </div>
+        <div class="event-meta">
+          <span class="meta-tag tag-drive">🚗 ~30 min do glamping · no caminho de Lisboa</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ MAPA INTERACTIVO ════════ -->
+<section class="map-full-section" id="mapa">
+  <div class="section-eyebrow">Mapa do itinerário</div>
+  <div class="section-title">Todos os locais em mapa</div>
+
+  <div class="map-filter-bar">
+    <button class="map-filter-btn active" data-cat="all">🗺️ Todos</button>
+    <button class="map-filter-btn active" data-cat="glamping">🏕️ Base</button>
+    <button class="map-filter-btn active" data-cat="trilho">🥾 Trilhos</button>
+    <button class="map-filter-btn active" data-cat="praia">🏊 Praias</button>
+    <button class="map-filter-btn active" data-cat="cultura">🏰 Cultura</button>
+    <button class="map-filter-btn active" data-cat="restaurante">🍽️ Restaurantes</button>
+    <button class="map-filter-btn active" data-cat="aventura">🌳 Aventura</button>
+  </div>
+
+  <div id="itinerary-map"></div>
+
+  <div class="map-legend">
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:#2e4a28"></div> Base / Glamping</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:#f0a855"></div> Trilhos</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:#3a7a8a"></div> Praias fluviais</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:#8a5a9a"></div> Cultura / Aldeias</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:#b85c2a"></div> Restaurantes</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:#6e9e5c"></div> Aventura</div>
+  </div>
+</section>
+
+<!-- ════════ RESTAURANTES ════════ -->
+<section class="map-section" id="restaurantes" style="padding-top:64px">
+  <div class="section-eyebrow">Onde comer</div>
+  <div class="section-title">Restaurantes Recomendados</div>
+  <div class="map-grid">
+    <a href="https://maps.google.com/?q=Restaurante+1+de+Janeiro+Fundao" target="_blank" class="map-btn">
+      <div class="map-btn-icon">🏡</div>
+      <div>
+        <div class="map-btn-name">1.º de Janeiro</div>
+        <div class="map-btn-sub">8.8 TheFork · Melhor relação Q/P · Dia 2</div>
+      </div>
+    </a>
+    <a href="https://maps.google.com/?q=As+Tilias+Restaurante+Fundao" target="_blank" class="map-btn">
+      <div class="map-btn-icon">🌲</div>
+      <div>
+        <div class="map-btn-name">As Tílias</div>
+        <div class="map-btn-sub">Acolhedor e íntimo · Dia 3</div>
+      </div>
+    </a>
+    <a href="https://maps.google.com/?q=Restaurante+Herminia+Fundao" target="_blank" class="map-btn">
+      <div class="map-btn-icon">🍋</div>
+      <div>
+        <div class="map-btn-name">Hermínia</div>
+        <div class="map-btn-sub">8.6 TheFork · Cozinha beirã · Dia 4</div>
+      </div>
+    </a>
+    <a href="https://www.naturaglamping.com" target="_blank" class="map-btn">
+      <div class="map-btn-icon">🏕️</div>
+      <div>
+        <div class="map-btn-name">Natura Glamping</div>
+        <div class="map-btn-sub">No local · Dias 1 e 5</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ════════ LOCAIS ════════ -->
+<section class="map-section" style="padding-top:48px">
+  <div class="section-eyebrow">Locais a visitar</div>
+  <div class="section-title">Abrir no Google Maps</div>
+  <div class="map-grid">
+    <a href="https://maps.google.com/?q=Cascatas+Garganta+do+Ocreza+Lourical+do+Campo" target="_blank" class="map-btn">
+      <div class="map-btn-icon">💦</div>
+      <div>
+        <div class="map-btn-name">Cascatas do Ocreza</div>
+        <div class="map-btn-sub">Louriçal do Campo · 8 min</div>
+      </div>
+    </a>
+    <a href="https://maps.google.com/?q=Praia+Fluvial+Lavacolhos+Fundao" target="_blank" class="map-btn">
+      <div class="map-btn-icon">🏖️</div>
+      <div>
+        <div class="map-btn-name">Praia Lavacolhos</div>
+        <div class="map-btn-sub">Ribeira da Gardunha · 15 min</div>
+      </div>
+    </a>
+    <a href="https://maps.google.com/?q=Castelo+Novo+Aldeia+Historica+Fundao" target="_blank" class="map-btn">
+      <div class="map-btn-icon">🏰</div>
+      <div>
+        <div class="map-btn-name">Castelo Novo</div>
+        <div class="map-btn-sub">Aldeia histórica · 10 min</div>
+      </div>
+    </a>
+    <a href="https://maps.google.com/?q=Parque+Fluvial+Lavandeira+Janeiro+de+Cima" target="_blank" class="map-btn">
+      <div class="map-btn-icon">🛶</div>
+      <div>
+        <div class="map-btn-name">Janeiro de Cima</div>
+        <div class="map-btn-sub">Rio Zêzere · 30 min</div>
+      </div>
+    </a>
+    <a href="https://maps.google.com/?q=Parque+do+Convento+Fundao" target="_blank" class="map-btn">
+      <div class="map-btn-icon">🌳</div>
+      <div>
+        <div class="map-btn-name">Parque do Convento</div>
+        <div class="map-btn-sub">Arvorismo + BTT · 8 min</div>
+      </div>
+    </a>
+    <a href="https://maps.google.com/?q=Natura+Glamping+Alcongosta+Fundao" target="_blank" class="map-btn">
+      <div class="map-btn-icon">⭐</div>
+      <div>
+        <div class="map-btn-name">Natura Glamping</div>
+        <div class="map-btn-sub">Alcongosta · Base</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ════════ DICAS ════════ -->
+<section class="tips-section" id="dicas" style="padding-top:64px; padding-bottom:64px;">
+  <div class="section-eyebrow">Antes de partir</div>
+  <div class="section-title">Dicas Práticas</div>
+  <div class="tips-grid">
+    <div class="tip-box">
+      <h4>📞 Reservas urgentes</h4>
+      <p>Parque do Convento (arvorismo): <strong>966 772 416</strong><br>Restaurante Hermínia: <strong>275 752 537</strong><br>Natura Glamping: <strong>933 529 451</strong></p>
+    </div>
+    <div class="tip-box">
+      <h4>🎒 O que levar</h4>
+      <p>Sandálias de água, máscaras de dormir (luz entra cedo no domo), repelente de insetos, protetor solar alto, roupa quente para as noites (~18°C a 925m)</p>
+    </div>
+    <div class="tip-box">
+      <h4>🌡️ Agosto na Gardunha</h4>
+      <p>A 925m, a temperatura é 5–8°C mais fresca que o Alentejo. Dias ~26–30°C, noites ~16–20°C. Muito mais confortável para crianças do que a planície.</p>
+    </div>
+    <div class="tip-box">
+      <h4>🍒 Produtos locais</h4>
+      <p>Fundão é a capital da cereja — em agosto já passou a época mas há geleias, licores e produtos de cereja em todo o lado. Comprar enchidos e queijo da Beira Baixa para piqueniques.</p>
+    </div>
+    <div class="tip-box">
+      <h4>💧 Água nas praias</h4>
+      <p>As praias fluviais de montanha têm água muito fria (nascentes de serra). As crianças adaptam-se depressa, mas os adultos ficam avisados. Lavacolhos é geralmente a mais temperada.</p>
+    </div>
+    <div class="tip-box">
+      <h4>🚗 Logística</h4>
+      <p>Todas as actividades ficam a menos de 30 min do glamping. Levar um mapa offline (Google Maps área de Fundão) — há zonas sem cobertura na serra. Combustível no Fundão antes de subir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Plano de Férias · Natura Glamping · Serra da Gardunha · Agosto 2025</strong></p>
+  <p>Baseado em pesquisa de Maio 2025 · Confirmar disponibilidades e reservar com antecedência</p>
+  <p style="margin-top:12px">
+    <a href="https://www.naturaglamping.com">naturaglamping.com</a> &nbsp;·&nbsp;
+    <a href="https://corrspt.github.io/glamping-portugal-2025/">Ver todas as opções de glamping</a>
+  </p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ── LEAFLET MAP ──────────────────────────────────────────────────────────────
+const LOCATIONS = [
+  {
+    id: 'glamping',
+    cat: 'glamping',
+    name: 'Natura Glamping',
+    emoji: '🏕️',
+    lat: 40.1087,
+    lng: -7.4841,
+    day: 'Base · Dias 1–5',
+    desc: 'Domos geodésicos a 925m. Infinity pool, jacuzzi privado, restaurante.',
+    dist: '—',
+    color: '#2e4a28'
+  },
+  {
+    id: 'ocreza',
+    cat: 'trilho',
+    name: 'Cascatas da Garganta do Ocreza',
+    emoji: '💦',
+    lat: 40.0735,
+    lng: -7.5450,
+    day: 'Dia 2 · Manhã',
+    desc: 'Trilho médio ~6km com piscinas naturais no fim. Início em Louriçal do Campo.',
+    dist: '~8 min',
+    color: '#f0a855'
+  },
+  {
+    id: 'lavacolhos',
+    cat: 'praia',
+    name: 'Praia Fluvial de Lavacolhos',
+    emoji: '🏖️',
+    lat: 40.1280,
+    lng: -7.6059,
+    day: 'Dia 2 · Tarde',
+    desc: 'Ribeira da Gardunha. Relvado, sombras, bar, zona infantil. Entrada gratuita.',
+    dist: '~15 min',
+    color: '#3a7a8a'
+  },
+  {
+    id: 'castelo-novo',
+    cat: 'cultura',
+    name: 'Castelo Novo',
+    emoji: '🏰',
+    lat: 40.0724,
+    lng: -7.4978,
+    day: 'Dia 3 · Manhã',
+    desc: 'Aldeia Histórica de Portugal. Castelo medieval, fontes, Atelier Histórias Criativas.',
+    dist: '~10 min',
+    color: '#8a5a9a'
+  },
+  {
+    id: 'janeiro',
+    cat: 'praia',
+    name: 'Parque Fluvial de Janeiro de Cima',
+    emoji: '🛶',
+    lat: 40.0272,
+    lng: -7.8033,
+    day: 'Dia 3 · Tarde',
+    desc: 'Rio Zêzere. Barca histórica reconstruída, bar, parque infantil. Época balnear jun–set.',
+    dist: '~30 min',
+    color: '#3a7a8a'
+  },
+  {
+    id: 'convento',
+    cat: 'aventura',
+    name: 'Parque do Convento',
+    emoji: '🌳',
+    lat: 40.1360,
+    lng: -7.5020,
+    day: 'Dia 4 · Manhã',
+    desc: 'Arvorismo Júnior, BTT (pista infantil), escalada, tiro com arco. Reserva: 966 772 416.',
+    dist: '~8 min',
+    color: '#6e9e5c'
+  },
+  {
+    id: 'cerejas',
+    cat: 'trilho',
+    name: 'Trilho Rota das Cerejas · Miradouro do Cavalinho',
+    emoji: '🌅',
+    lat: 40.1205,
+    lng: -7.4650,
+    day: 'Dia 5 · Manhã',
+    desc: 'Trilho fácil ~4km, 5★ AllTrails. Soutos de castanheiros, vista panorâmica para o vale.',
+    dist: '~5 min',
+    color: '#f0a855'
+  },
+  {
+    id: 'r-janeiro',
+    cat: 'restaurante',
+    name: 'Rest. 1.º de Janeiro',
+    emoji: '🏡',
+    lat: 40.1395,
+    lng: -7.5005,
+    day: 'Dia 2 · Jantar',
+    desc: '8.8/10 TheFork. Melhor relação Q/P do Fundão. Cozinha portuguesa, ambiente familiar.',
+    dist: 'Fundão',
+    color: '#b85c2a'
+  },
+  {
+    id: 'r-tilias',
+    cat: 'restaurante',
+    name: 'As Tílias',
+    emoji: '🌲',
+    lat: 40.1380,
+    lng: -7.4985,
+    day: 'Dia 3 · Jantar',
+    desc: 'Pequeno e acolhedor. Excelentes reviews em 2025. Pedir a sugestão da sobremesa.',
+    dist: 'Fundão',
+    color: '#b85c2a'
+  },
+  {
+    id: 'r-herminia',
+    cat: 'restaurante',
+    name: 'Restaurante Hermínia',
+    emoji: '🍋',
+    lat: 40.1365,
+    lng: -7.5025,
+    day: 'Dia 4 · Jantar',
+    desc: '8.6/10 TheFork. Arroz de carqueja com enchidos, lombinho com molho de cereja.',
+    dist: 'Fundão',
+    color: '#b85c2a'
+  }
+];
+
+// Colour map per category
+const CAT_COLOR = {
+  glamping:    '#2e4a28',
+  trilho:      '#d4882a',
+  praia:       '#3a7a8a',
+  cultura:     '#8a5a9a',
+  restaurante: '#b85c2a',
+  aventura:    '#4a8a3a'
+};
+
+// Build SVG pin marker
+function makeIcon(emoji, color, size = 38) {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size+8}" viewBox="0 0 ${size} ${size+8}">
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.3"/>
+      </filter>
+      <circle cx="${size/2}" cy="${size/2}" r="${size/2-2}" fill="${color}" filter="url(#sh)"/>
+      <circle cx="${size/2}" cy="${size/2}" r="${size/2-2}" fill="none" stroke="white" stroke-width="2"/>
+      <text x="${size/2}" y="${size/2+5}" text-anchor="middle" font-size="${size*0.42}">${emoji}</text>
+      <polygon points="${size/2-5},${size-4} ${size/2+5},${size-4} ${size/2},${size+6}" fill="${color}"/>
+    </svg>`;
+  return L.divIcon({
+    html: svg,
+    className: '',
+    iconSize: [size, size+8],
+    iconAnchor: [size/2, size+6],
+    popupAnchor: [0, -(size+6)]
+  });
+}
+
+// Init map
+const map = L.map('itinerary-map', {
+  center: [40.095, -7.570],
+  zoom: 11,
+  zoomControl: true,
+  attributionControl: true
+});
+
+// Tile layer — OpenStreetMap (no key needed)
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  maxZoom: 18
+}).addTo(map);
+
+// Draw a subtle route polyline through all locations in day order
+const routeCoords = [
+  [40.1087, -7.4841], // glamping
+  [40.0735, -7.5450], // ocreza D2 morning
+  [40.1280, -7.6059], // lavacolhos D2 afternoon
+  [40.0724, -7.4978], // castelo novo D3
+  [40.0272, -7.8033], // janeiro de cima D3 afternoon
+  [40.1087, -7.4841], // back to glamping
+  [40.1360, -7.5020], // parque convento D4
+  [40.1087, -7.4841], // back to glamping
+  [40.1205, -7.4650], // trilho cerejas D5
+];
+L.polyline(routeCoords, {
+  color: '#2e4a28',
+  weight: 2.5,
+  opacity: 0.35,
+  dashArray: '6, 8',
+  lineJoin: 'round'
+}).addTo(map);
+
+// Add markers
+const markerMap = {};
+LOCATIONS.forEach(loc => {
+  const icon = makeIcon(loc.emoji, CAT_COLOR[loc.cat] || '#555');
+  const marker = L.marker([loc.lat, loc.lng], { icon })
+    .bindPopup(`
+      <div class="popup-inner">
+        <div class="popup-cat" style="color:${CAT_COLOR[loc.cat]}">${loc.cat.toUpperCase()}</div>
+        <div class="popup-title">${loc.name}</div>
+        <div class="popup-desc">${loc.desc}</div>
+      </div>
+      <div class="popup-footer">
+        <span class="popup-day">${loc.day}</span>
+        <span>🚗 ${loc.dist}</span>
+      </div>
+    `, { maxWidth: 240 })
+    .addTo(map);
+  markerMap[loc.id] = { marker, cat: loc.cat, visible: true };
+});
+
+// Filter buttons
+const filterState = {
+  glamping: true, trilho: true, praia: true,
+  cultura: true, restaurante: true, aventura: true
+};
+
+document.querySelectorAll('.map-filter-btn[data-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.cat;
+
+    if (cat === 'all') {
+      // Toggle all on/off
+      const allOn = Object.values(filterState).every(v => v);
+      Object.keys(filterState).forEach(k => filterState[k] = !allOn);
+      document.querySelectorAll('.map-filter-btn:not([data-cat="all"])').forEach(b => {
+        b.classList.toggle('active', !allOn);
+      });
+    } else {
+      filterState[cat] = !filterState[cat];
+      btn.classList.toggle('active', filterState[cat]);
+    }
+
+    // Show/hide markers
+    Object.values(markerMap).forEach(({ marker, cat: mCat }) => {
+      if (filterState[mCat]) {
+        if (!map.hasLayer(marker)) map.addLayer(marker);
+      } else {
+        if (map.hasLayer(marker)) map.removeLayer(marker);
+      }
+    });
+  });
+});
+
+// ── PAGE ANIMATIONS & NAV ────────────────────────────────────────────────────
+const events = document.querySelectorAll('.event');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 60 * (Array.from(events).indexOf(e.target) % 5));
+    }
+  });
+}, { threshold: 0.15 });
+events.forEach(el => io.observe(el));
+
+const sections = document.querySelectorAll('[id^="day"], #mapa, #restaurantes, #dicas');
+const navLinks = document.querySelectorAll('.day-nav a');
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.day-nav a[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => navObserver.observe(s));
+</script>
+</body>
+</html>
